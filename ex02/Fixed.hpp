@@ -6,7 +6,7 @@
 /*   By: mniemaz <mniemaz@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/24 10:03:35 by mniemaz           #+#    #+#             */
-/*   Updated: 2025/09/02 10:43:09 by mniemaz          ###   ########.fr       */
+/*   Updated: 2025/09/02 13:53:19 by mniemaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ class Fixed {
     ~Fixed();
 
     // Assignment operator
-    Fixed& operator=(const Fixed& fixed);
+    Fixed& operator=(const Fixed &other);
 
     // Comparison operators
     bool operator>(const Fixed& fixed) const;

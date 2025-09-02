@@ -6,7 +6,7 @@
 /*   By: mniemaz <mniemaz@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/24 17:14:18 by mniemaz           #+#    #+#             */
-/*   Updated: 2025/09/01 10:27:34 by mniemaz          ###   ########.fr       */
+/*   Updated: 2025/09/02 13:51:49 by mniemaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ class Point {
 
   public:
     Point(const Fixed &x, const Fixed &y);
-    ~Point() {};
+    ~Point();
     Point(const Point &copy);
     Point& operator=(const Point &other);
 

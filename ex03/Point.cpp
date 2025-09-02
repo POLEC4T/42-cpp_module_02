@@ -6,13 +6,15 @@
 /*   By: mniemaz <mniemaz@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/24 17:28:00 by mniemaz           #+#    #+#             */
-/*   Updated: 2025/09/01 10:27:27 by mniemaz          ###   ########.fr       */
+/*   Updated: 2025/09/02 13:52:13 by mniemaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Point.hpp"
 
 Point::Point(const Fixed &x, const Fixed &y) : _x(x), _y(y) {}
+
+Point::~Point() {}
 
 Point::Point(const Point &copy) {
 	_x = copy._x;
