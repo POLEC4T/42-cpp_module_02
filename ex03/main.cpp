@@ -1,106 +1,133 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.cpp                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mniemaz <mniemaz@student.42lyon.fr>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/09/02 16:47:43 by mniemaz           #+#    #+#             */
+/*   Updated: 2025/09/02 16:51:44 by mniemaz          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "Point.hpp"
 #include "Fixed.hpp"
+#include "bsp.hpp"
 #include <iostream>
 
-bool bsp(Point const a, Point const b, Point const c, Point const point);
-
 int main(void) {
-    // Test 1: Inside point
+    std::cout << "=== TESTS BSP (Binary Space Partitioning) ===" << std::endl << std::endl;
+
+    // Test 1: Point inside the triangle
     {
-        Point a(Fixed(0), Fixed(0));
-        Point b(Fixed(10), Fixed(0));
-        Point c(Fixed(0), Fixed(10));
-        Point inside(Fixed(2), Fixed(2));
-        
-        std::cout << "Test 1 - Point inside (2,2): " 
-                  << (bsp(a, b, c, inside) ? "TRUE" : "FALSE") 
+        Point a(0.0f, 0.0f);
+        Point b(4.0f, 0.0f);
+        Point c(2.0f, 3.0f);
+        Point inside(2.0f, 1.0f);  // Point at the center of the triangle
+        std::cout << "Test 1 - Point inside (2,1) in triangle (0,0)-(4,0)-(2,3): "
+                  << (bsp(a, b, c, inside) ? "TRUE" : "FALSE")
                   << " (expected: TRUE)" << std::endl;
     }
 
-    // Test 2: Outside point
+    // Test 2: Point outside the triangle
     {
-        Point a(Fixed(0), Fixed(0));
-        Point b(Fixed(10), Fixed(0));
-        Point c(Fixed(0), Fixed(10));
-        Point outside(Fixed(10), Fixed(10));
-        
-        std::cout << "Test 2 - Point outside (10,10): " 
-                  << (bsp(a, b, c, outside) ? "TRUE" : "FALSE") 
+        Point a(0.0f, 0.0f);
+        Point b(4.0f, 0.0f);
+        Point c(2.0f, 3.0f);
+        Point outside(5.0f, 5.0f);  // Clearly outside
+        std::cout << "Test 2 - Point outside (5,5): "
+                  << (bsp(a, b, c, outside) ? "TRUE" : "FALSE")
                   << " (expected: FALSE)" << std::endl;
     }
 
-    // Test 3: Point on a vertex
+    // Test 3: Point on a vertex (should return FALSE)
     {
-        Point a(Fixed(0), Fixed(0));
-        Point b(Fixed(5), Fixed(0));
-        Point c(Fixed(2.5f), Fixed(5));
-        Point vertex(Fixed(0), Fixed(0));
-        
-        std::cout << "Test 3 - Point on vertex A: " 
-                  << (bsp(a, b, c, vertex) ? "TRUE" : "FALSE") 
+        Point a(0.0f, 0.0f);
+        Point b(5.0f, 0.0f);
+        Point c(2.5f, 5.0f);
+        Point vertex(0.0f, 0.0f);  // On vertex A
+        std::cout << "Test 3 - Point on vertex A (0,0): "
+                  << (bsp(a, b, c, vertex) ? "TRUE" : "FALSE")
                   << " (expected: FALSE)" << std::endl;
     }
 
-    // Test 4: Point on an edge
+    // Test 4: Point on an edge (should return FALSE)
     {
-        Point a(Fixed(0), Fixed(0));
-        Point b(Fixed(4), Fixed(0));
-        Point c(Fixed(2), Fixed(4));
-        Point edge(Fixed(2), Fixed(0));  // On edge AB
-        
-        std::cout << "Test 4 - Point on edge AB: " 
-                  << (bsp(a, b, c, edge) ? "TRUE" : "FALSE") 
+        Point a(0.0f, 0.0f);
+        Point b(4.0f, 0.0f);
+        Point c(2.0f, 4.0f);
+        Point edge(2.0f, 0.0f);  // On edge AB
+        std::cout << "Test 4 - Point on edge AB (2,0): "
+                  << (bsp(a, b, c, edge) ? "TRUE" : "FALSE")
                   << " (expected: FALSE)" << std::endl;
     }
 
-    // Test 5: Point very close to an edge but inside
+    // Test 5: Point very close to edge but inside
     {
-        Point a(Fixed(0), Fixed(0));
-        Point b(Fixed(10), Fixed(0));
-        Point c(Fixed(5), Fixed(10));
-        Point nearEdge(Fixed(0.1f), Fixed(0.1f));
-        
-        std::cout << "Test 5 - Point near edge (inside): " 
-                  << (bsp(a, b, c, nearEdge) ? "TRUE" : "FALSE") 
+        Point a(0.0f, 0.0f);
+        Point b(10.0f, 0.0f);
+        Point c(5.0f, 10.0f);
+        Point nearEdge(5.0f, 0.1f);  // Very close to AB but inside
+        std::cout << "Test 5 - Point near edge but inside (5, 0.1): "
+                  << (bsp(a, b, c, nearEdge) ? "TRUE" : "FALSE")
                   << " (expected: TRUE)" << std::endl;
     }
 
-    // Test 6: Triangle avec coordonnées négatives
+    // Test 6: Triangle with negative coordinates
     {
-        Point a(Fixed(-5), Fixed(-5));
-        Point b(Fixed(5), Fixed(-5));
-        Point c(Fixed(0), Fixed(5));
-        Point inside(Fixed(0), Fixed(0));
-        
-        std::cout << "Test 6 - Negative coordinates, point at origin: " 
-                  << (bsp(a, b, c, inside) ? "TRUE" : "FALSE") 
+        Point a(-3.0f, -3.0f);
+        Point b(3.0f, -3.0f);
+        Point c(0.0f, 3.0f);
+        Point inside(0.0f, 0.0f);  // At center
+        std::cout << "Test 6 - Negative coordinates, point at origin (0,0): "
+                  << (bsp(a, b, c, inside) ? "TRUE" : "FALSE")
                   << " (expected: TRUE)" << std::endl;
     }
 
-    // Test 7: Triangle très petit
+    // Test 7: Very small triangle
     {
-        Point a(Fixed(0), Fixed(0));
-        Point b(Fixed(0.5f), Fixed(0));
-        Point c(Fixed(0.25f), Fixed(0.5f));
-        Point inside(Fixed(0.25f), Fixed(0.1f));
-        
-        std::cout << "Test 7 - Small triangle: " 
-                  << (bsp(a, b, c, inside) ? "TRUE" : "FALSE") 
+        Point a(0.0f, 0.0f);
+        Point b(1.0f, 0.0f);
+        Point c(0.5f, 1.0f);
+        Point inside(0.5f, 0.3f);  // Inside the small triangle
+        std::cout << "Test 7 - Small triangle, point inside (0.5, 0.3): "
+                  << (bsp(a, b, c, inside) ? "TRUE" : "FALSE")
                   << " (expected: TRUE)" << std::endl;
     }
 
-    // Test 8: Point au centre exact du triangle
+    // Test 8: Point at the exact center of triangle (barycenter)
     {
-        Point a(Fixed(0), Fixed(0));
-        Point b(Fixed(6), Fixed(0));
-        Point c(Fixed(3), Fixed(6));
-        // Centre = ((0+6+3)/3, (0+0+6)/3) = (3, 2)
-        Point center(Fixed(3), Fixed(2));
-        
-        std::cout << "Test 8 - Point at triangle center: " 
-                  << (bsp(a, b, c, center) ? "TRUE" : "FALSE") 
+        Point a(0.0f, 0.0f);
+        Point b(6.0f, 0.0f);
+        Point c(3.0f, 6.0f);
+        Point center(3.0f, 2.0f);  // Center = ((0+6+3)/3, (0+0+6)/3) = (3, 2)
+        std::cout << "Test 8 - Point at triangle center (3, 2): "
+                  << (bsp(a, b, c, center) ? "TRUE" : "FALSE")
                   << " (expected: TRUE)" << std::endl;
     }
 
+    // Test 9: Right triangle, point in the right angle
+    {
+        Point a(0.0f, 0.0f);
+        Point b(3.0f, 0.0f);
+        Point c(0.0f, 3.0f);
+        Point inside(0.5f, 0.5f);  // In the right triangle
+        std::cout << "Test 9 - Right triangle, point inside (0.5, 0.5): "
+                  << (bsp(a, b, c, inside) ? "TRUE" : "FALSE")
+                  << " (expected: TRUE)" << std::endl;
+    }
+
+    // Test 10: Point just outside
+    {
+        Point a(0.0f, 0.0f);
+        Point b(3.0f, 0.0f);
+        Point c(0.0f, 3.0f);
+        Point outside(2.0f, 2.0f);  // Outside the right triangle
+        std::cout << "Test 10 - Point just outside (2, 2): "
+                  << (bsp(a, b, c, outside) ? "TRUE" : "FALSE")
+                  << " (expected: FALSE)" << std::endl;
+    }
+
+    std::cout << std::endl << "=== END OF TESTS ===" << std::endl;
     return 0;
 }
