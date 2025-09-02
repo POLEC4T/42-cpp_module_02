@@ -6,7 +6,7 @@
 /*   By: mniemaz <mniemaz@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/24 10:25:48 by mniemaz           #+#    #+#             */
-/*   Updated: 2025/09/02 10:52:16 by mniemaz          ###   ########.fr       */
+/*   Updated: 2025/09/02 14:00:29 by mniemaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,13 +24,13 @@ Fixed::Fixed(const float rawFloat) {
     _rawBits = roundf(rawFloat * (1 << _nbFracBits));
 }
 
-Fixed::Fixed(const Fixed& fixed) {
-    *this = fixed;
+Fixed::Fixed(const Fixed& copy) {
+    *this = copy;
 }
 
-Fixed& Fixed::operator=(const Fixed& fixed) {
-    if (this != &fixed) {
-        this->_rawBits = fixed.getRawBits();
+Fixed& Fixed::operator=(const Fixed& other) {
+    if (this != &other) {
+        this->_rawBits = other.getRawBits();
     }
     return *this;
 }

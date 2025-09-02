@@ -6,7 +6,7 @@
 /*   By: mniemaz <mniemaz@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/24 10:03:35 by mniemaz           #+#    #+#             */
-/*   Updated: 2025/09/02 11:08:05 by mniemaz          ###   ########.fr       */
+/*   Updated: 2025/09/02 14:00:06 by mniemaz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,12 +23,12 @@ class Fixed {
     
   public:
     Fixed();
-    Fixed(const Fixed& fixed);
+    Fixed(const Fixed& copy);
     Fixed(const int raw);
     Fixed(const float rawFloat);
     ~Fixed();
 
-    Fixed& operator=(const Fixed& fixed);
+    Fixed& operator=(const Fixed& other);
 
     // Comparison operators
     bool operator>(const Fixed& fixed) const;
