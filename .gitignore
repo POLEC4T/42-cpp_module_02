@@ -1,0 +1,6 @@
+basicfixed
+fixed
+advancedfixed
+bsp
+*.o
+.vscode
